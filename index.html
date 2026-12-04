@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>貧困は自己責任なのか ペア読解ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 授業中の作業ノート。落ち着いて、迷わせない。
+   IDEA 電子書籍リーダーのマーカー。答える前に、まず本文に線を引く。引く前・消す前に必ず確かめる。
+   PICTURE 縦組みの本文シートそのもの。黄色のマーカーが根拠を示す。
+   COLOUR 和紙の白・墨・マーカーの黄・朱（要点）・藍（操作と完了）。
+   TYPE 本文と見出しは Shippori Mincho、操作は Zen Kaku Gothic New。
+   LAYOUT 広い画面は右に本文・左に設問（縦書きの読み順）、狭い画面は本文→設問の縦積み。 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f2ec,#141518);--paper:light-dark(#fffefb,#1d1f24);--ink:light-dark(#1b1b1f,#ecebe6);
+--mute:light-dark(#6b6a66,#9a998f);--line:light-dark(#dcd8cc,#33363d);
+--shu:light-dark(#d23a1e,#ff6a4a);--shuw:light-dark(#fbe7e2,#3a1f1a);
+--ai:light-dark(#1f4f8f,#86b4f2);--aiw:light-dark(#e6eef9,#1b2a40);
+--mk:light-dark(#ffe27a,#6f5a12);--mkp:light-dark(#ffc928,#a07c0e);--mko:light-dark(#efe6c4,#38321e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px max(3vw,16px,env(safe-area-inset-right,0px)) 40px max(3vw,16px,env(safe-area-inset-left,0px))}
+h1{font:800 clamp(26px,4.4vw,38px)/1.1 "Shippori Mincho",serif;margin:0;letter-spacing:-.01em}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sub{color:var(--mute);font-size:14px;margin:4px 0 0}
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.badge{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.badge b{font-family:"Shippori Mincho",serif}
+.btn{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:0 14px;font-size:14px}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pdf{border-color:var(--shu);color:var(--shu);font-weight:700}
+.main{min-height:48px;border:0;border-radius:10px;background:var(--shu);color:#fff;font-weight:700;padding:0 22px;font-size:16px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 var(--line)}
+.msg{font-size:14px;margin:6px 0 0;min-height:1.2em}.msg.err{color:var(--shu)}.msg.ok{color:var(--ai)}
+/* setup */
+.setup{max-width:560px;margin:5vh auto 0;padding:24px}
+.setup h2{font:700 22px "Shippori Mincho",serif;margin:0 0 6px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.form select,.form input{min-height:46px;font:500 17px "Zen Kaku Gothic New";padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:12px 0 0;list-style:none;font-size:14px}
+.steps li{background:var(--bg);border-radius:999px;padding:4px 12px}.steps b{color:var(--shu)}
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:thin}
+.tab{flex:none;min-width:54px;min-height:50px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:4px 8px;display:grid;justify-items:center;line-height:1.2}
+.tab b{font:800 17px "Shippori Mincho",serif}
+.tab small{font-size:11px;color:var(--mute)}
+.tab.cur{border-color:var(--shu);box-shadow:inset 0 -3px 0 var(--shu)}
+.tab.done small{color:var(--ai);font-weight:700}
+/* work */
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"q t";gap:16px;align-items:start}
+.qp{grid-area:q;padding:18px}.tp{grid-area:t;position:sticky;top:10px;overflow:hidden}
+.qh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.qn{font:800 28px/1 "Shippori Mincho",serif;color:var(--shu)}
+.qt{font:700 20px/1.3 "Shippori Mincho",serif}
+.qsec{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:none;min-height:28px}
+.qbody{margin:6px 0 12px}
+.info{background:var(--bg);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.info table{border-collapse:collapse;width:100%;font-size:14px}.info td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.info .who2{font-weight:700;white-space:nowrap}
+.step{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.step h3{margin:0 0 6px;font:700 16px "Zen Kaku Gothic New";display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.step h3 .cnt{font-weight:500;font-size:13px;color:var(--mute)}
+.step.hl{border-color:var(--mkp);background:color-mix(in srgb,var(--mk) 18%,transparent)}
+.step.hl.ok{border-color:var(--ai);background:none}
+.ask{margin:0 0 8px;font-size:15px}
+.snips{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.snips li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.snip{text-align:left;border:0;background:var(--mk);border-radius:6px;padding:6px 10px;font:500 15px/1.5 "Shippori Mincho",serif;min-height:40px}
+.del{border:1px solid var(--line);background:var(--paper);border-radius:8px;min-width:52px;min-height:40px;font-size:13px;color:var(--mute);padding:0 8px}
+.del.arm{background:var(--shu);border-color:var(--shu);color:#fff;font-weight:700}
+.empty{font-size:14px;color:var(--mute);margin:0}
+.ans{transition:opacity .2s}
+.ans.lock{opacity:.45;pointer-events:none}
+.lockmsg{font-size:14px;color:var(--shu);margin:0 0 8px;font-weight:700}
+.part{margin:12px 0}
+.plab{font-size:15px;margin:0 0 6px}
+.ops{display:flex;gap:8px;flex-wrap:wrap}
+.ops.col{flex-direction:column}
+.op{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);padding:6px 14px;text-align:left;font-size:15px}
+.op[aria-pressed=true]{background:var(--aiw);border-color:var(--ai);color:var(--ai);font-weight:700}
+.items{display:grid;gap:8px}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.irow p{margin:0;font:500 15px/1.6 "Shippori Mincho",serif}.irow p b{font-family:"Zen Kaku Gothic New";margin-right:6px}
+.irow .ops{flex-wrap:nowrap}.irow .op{min-width:44px;padding:6px 10px;text-align:center}
+.legend{font-size:14px;color:var(--mute);margin:0 0 8px}
+textarea,.fin{width:100%;font:500 16px/1.7 "Zen Kaku Gothic New",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.fills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fills label{display:flex;align-items:center;gap:4px;font-size:14px}.fills .fin{min-height:44px;padding:0 10px}
+.tbl{overflow-x:auto}.tbl table{border-collapse:collapse;width:100%;min-width:420px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:4px;font-size:14px}.tbl th{background:var(--bg);font-weight:500;white-space:nowrap}
+.tbl td{vertical-align:top}.tbl textarea.fin{display:block;border:0;border-radius:6px;min-height:44px;height:44px;padding:8px 6px;font-size:15px;line-height:1.6;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+/* figure */
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fg{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px}
+.fg b{font-family:"Shippori Mincho",serif}
+.fr{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);margin-top:6px;gap:4px}
+.doors{display:flex;gap:3px}.doors i{width:12px;height:18px;border:1.5px solid var(--ink);border-radius:6px 6px 1px 1px;background:var(--aiw)}
+/* text panel */
+.tbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--paper);min-height:40px;padding:0 12px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button.mk[aria-pressed=true]{background:var(--mkp);color:#1b1b1f}
+.tog{min-height:40px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:0 12px;font-size:14px}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.jump{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.jump button{border:1px solid var(--line);background:none;border-radius:8px;min-height:36px;padding:0 10px;font-size:13px}
+.hint{font-size:12.5px;color:var(--mute);padding:6px 14px 0;margin:0}
+.txt{width:100%;height:var(--th,clamp(360px,calc(100svh - 300px),620px));overflow:auto;padding:18px 18px 20px;font:500 19px/2.15 "Shippori Mincho",serif;letter-spacing:.03em;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:text;scrollbar-width:thin}
+.txt.v{writing-mode:vertical-rl}
+.txt h4{font:700 15px "Zen Kaku Gothic New";color:var(--shu);margin:0 0 0 1.2em;letter-spacing:.1em}
+.txt:not(.v) h4{margin:1em 0 .2em}
+.txt p{margin:0;text-indent:1em}
+.txt .ttl{font:800 24px "Shippori Mincho",serif;margin:0 0 0 .6em;text-indent:0}
+.txt .au{font-size:16px;color:var(--mute);text-indent:0;margin:0 0 0 1.4em;text-align:end}
+.pn{font:500 11px "Zen Kaku Gothic New";color:var(--mute);text-indent:0;margin-inline-end:.4em;text-combine-upright:all}
+.txt span[data-i]{border-radius:2px}
+.txt .c{background:var(--mk)}
+.txt .o{background:var(--mko)}
+.txt .pv{background:var(--mkp)}
+.txt .fl{animation:fl 1s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 3px var(--shu)}100%{box-shadow:0 0 0 0 transparent}}
+.knob{position:fixed;z-index:8;width:44px;height:44px;margin:-22px 0 0 -22px;touch-action:none;display:grid;place-items:center;cursor:grab}
+.knob::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--shu);box-shadow:0 0 0 3px var(--paper),0 2px 6px #0005}
+.pop{position:fixed;z-index:9;display:flex;gap:2px;background:var(--ink);border-radius:10px;padding:4px;box-shadow:0 8px 22px -8px #0009}
+.pop button{border:0;background:none;color:var(--bg);min-height:40px;padding:0 12px;font-size:14px;border-radius:7px;white-space:nowrap}
+.pop button.ok{background:var(--mkp);color:#1b1b1f;font-weight:700}
+.pop button.arm{background:var(--shu);color:#fff;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:9;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.txt .fl{animation:none}.toast,.ans{transition:none}}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "q"}.tp{position:static}.txt{--th:min(50svh,440px)}}
+@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}.fills{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:minmax(0,1fr)}.jump{margin-left:0}}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"><p class="sub">読み込み中…</p></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="knob" id="kA" hidden aria-label="始めの位置"></div><div class="knob" id="kB" hidden aria-label="終わりの位置"></div><div class="pop" id="pop" hidden></div>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 本文 ---------- */
+const PARAS=[
+[0,'ノーベル経済学賞を受賞したアマルティア・センという学者がいる。彼は、新しい貧困論を生み出したことで知られている。彼の貧困論は、選択できる自由の問題と深く関わっている。'],
+[0,'センは「貧困はたんに所得の低さというよりも、基本的な潜在能力が奪われた状態と見られなければならない。」と主張する（『自由と経済開発』石塚雅彦訳、二〇〇〇年）。それは「所得の低さ以外にも潜在能力に――したがって真の貧困に――影響を与えるものがある（所得は潜在能力を生み出す唯一の手段ではない）。」（同上）からだ。また「貧困とは受け入れ可能な最低限の水準に達するのに必要な基本的な潜在能力が欠如した状態として見るべきである。」（『不平等の再検討――潜在能力と自由』池本幸生他訳、一九九九年）とも述べている（以下、この二著から引用する）。'],
+[0,'潜在能力（capability）とはセン独自の概念である。それは「十分に栄養をとる」「衣料や住居が満たされている」という生活状態（これをセンは「機能」と言う）に達するための個人的・社会的自由を指している。'],
+[0,'たとえばセンは、次のように言う。'],
+[0,'「腎臓障害で透析を必要とする人は、所得こそ高いかもしれないが、それを機能に変換する際の困難を考慮すれば、この人の経済手段（つまり、所得）は依然として不足していると言える。貧困を所得だけで定義するのであれば、所得からどのような機能を実現できるかという潜在能力を抜きにして、所得だけで見るのでは不十分である。貧困に陥らないために十分な所得とは、個人の身体的な特徴や社会環境によって異なるのである。」'],
+[0,'たとえ、より所得の少ない人に比べれば、いくらか多い所得を得ていたとしても、その所得によって望ましい状態を得られる方途（選択の自由）を持っていなければ、その人の潜在能力は奪われた状態にある。医師のいない離島でいくらお金を持っていたとしても、満足に医療にかかることができなければ、その人はすぐに医療にかかれる環境に暮らす人たちよりも「満足な医療にかかることができる。」という「機能」から遠い。それは、お金がなくて国民健康保険料を長く滞納した結果、資格証を発行されて事実上医療機会を奪われてしまった人たちと同じである。医療にかかるという選択肢が奪われている、という点で、両者はともに基本的な潜在能力を奪われた状態にある、と言える。それが「貧困」だ、とセンは言う。'],
+[1,'私自身は、ホームレス状態にある人たちや生活困窮状態にある人たちの相談を受け、一緒に活動する経験の中で、センの「潜在能力」に相当する概念を、〝溜め〟という言葉で語ってきた。'],
+[1,'〝溜め〟とは、溜池の「溜め」である。大きな溜池を持っている地域は、多少雨が少なくても慌てることはない。その水は田畑を潤し、作物を育てることができる。逆に溜池が小さければ、少々日照りが続くだけで田畑が干上がり、深刻なダメージを受ける。このように〝溜め〟は、外界からの衝撃を吸収してくれるクッション（緩衝材）の役割を果たすとともに、そこからエネルギーを汲み出す諸力の源泉となる。'],
+[1,'〝溜め〟の機能は、さまざまなものに備わっている。たとえば、お金だ。十分なお金（貯金）を持っている人は、たとえ失業しても、その日から食べるに困ることはない。当面の間そのお金を使って生活できるし、同時に求職活動費用ともなる。落ち着いて、積極的に次の仕事を探すことができる。このとき貯金は〝溜め〟の機能を持っている、と言える。'],
+[1,'しかし、わざわざ抽象的な概念を使うのは、それが金銭に限定されないからだ。有形・無形のさまざまなものが〝溜め〟の機能を有している。頼れる家族・親族・友人がいるというのは、人間関係の〝溜め〟である。また、自分に自信がある、何かをできると思える、自分を大切にできるというのは、精神的な〝溜め〟である。'],
+[1,'あるときこの〝溜め〟の話をしていたら、取材していた外資系通信社の記者が「自分にも〝溜め〟があったんだな。」と言い出した。聞けば、前の会社でリストラに遭って三年間失業状態だったと言う。フリーライターとして仕事をしていたが、収入は非常に少なかった。しかし、ある友人が今の会社を紹介してくれて、なんとかまたこうやって取材ができている。自分の場合は、三年間失業していられるだけの金銭的な〝溜め〟があり、また仕事を紹介してくれる友人という人間関係の〝溜め〟があったから、また好きなジャーナリズムの世界で仕事をしていられる、と。'],
+[1,'フリーターや主婦パートで仕事が不安定であっても、親や配偶者と同居していれば、すぐに生活には困らない。親が膨大な教育費をかけてくれれば、大学にも通える。このとき、本人はそれぞれの〝溜め〟を持っていることになる。'],
+[1,'逆に言えば、貧困とは、このようなもろもろの〝溜め〟が総合的に失われ、奪われている状態である。金銭的な〝溜め〟を持たない人は、同じ失業というトラブルに見舞われた場合でも、深刻度が全然違ってくる。ただちに生活に窮し、食べる物に事欠くために、すぐに働くところを見つけなければならない。職種や雇用条件を選んでいる暇はない。窮乏度がひどくなれば、月給の仕事を選ぶか、日払いの仕事を選ぶかという選択肢は、事実上存在しなくなる。月給仕事を選ぶためには、最初の給料が入る一か月または二か月後まで生活できるだけの〝溜め〟（貯金、あるいは親元に住んでいて衣食住に事欠かないなど）が必要になるからだ。'],
+[1,'三層（雇用・社会保険・公的扶助）のセーフティネットに支えられて生活が安定しているとき、あるいは自らの生活は不安定でも家族のセーフティネットに支えられているとき、その人たちには〝溜め〟がある。逆に、それらから排除されていけば、〝溜め〟は失われ、最後の砦である自信や自尊心をも失うに至る。〝溜め〟を失う過程は、さまざまな可能性から排除され、選択肢を失っていく過程でもある。'],
+[2,'以上のように貧困状態を理解すると、それがいかに自己責任論と相容れないものであるかがわかるだろう。自己責任論とは「他の選択肢を等しく選べたはず」という前提で成り立つ議論である。他方、貧困とは「他の選択肢を等しくは選べない」、その意味で「基本的な潜在能力を欠如させた」状態（セン）、あるいは総合的に〝溜め〟を奪われた／失った状態である。よって両者は相容れない。']
+];
+const SECN=['第一段落','第二段落','第三段落'];
+const TEXT=PARAS.map(p=>p[1]).join('');
+const PSTART=[];{let o=0;PARAS.forEach(p=>{PSTART.push(o);o+=p[1].length})}
+const SECSTART=[0,6,14];
+
+/* ---------- 問い ---------- */
+const YN=['そう思う','そう思わない'];
+const Q=[
+{id:'q0',n:'0',t:'読む前に投票',sec:null,body:'次の意見について、今の自分の考えに近いほうを、二人それぞれ選ぼう。',
+ parts:[{type:'info',html:'「生活が苦しくなるのは、本人の努力不足によるところが大きい」'},
+  {type:'choice',k:'a',label:'@0',opts:YN},{type:'choice',k:'b',label:'@1',opts:YN}]},
+{id:'q1',n:'1',t:'事実と意見の仕分け',sec:0,body:'次のA〜Cは、どれも本文中の文である。それぞれ、ア〜ウのどれにあたるか。',
+ hl:{ask:'A〜Cの文を本文の中から探して、線を引こう。'},
+ parts:[{type:'items',k:'it',legend:'ア　誰が調べても同じになる事実　／　イ　センの主張　／　ウ　筆者（湯浅）の解釈',opts:['ア','イ','ウ'],
+  rows:[['A','ノーベル経済学賞を受賞したアマルティア・センという学者がいる。'],['B','貧困はたんに所得の低さというよりも、基本的な潜在能力が奪われた状態と見られなければならない。'],['C','医療にかかるという選択肢が奪われている、という点で、両者はともに基本的な潜在能力を奪われた状態にある、と言える。']]}]},
+{id:'q2',n:'2',t:'当てはめてみよう',sec:0,body:'次の三人を、センの考え方で比べてみよう。',
+ hl:{ask:'センの考える「貧困」の定義が書かれている箇所を探して、線を引こう。'},
+ parts:[{type:'info',html:'<table><tr><td class="who2">Aさん</td><td>年収は平均より低い。都市に住み、近くに病院も図書館もある。困ったときに頼れる家族もいる。</td></tr><tr><td class="who2">Bさん</td><td>年収は平均より高い。医師のいない離島に住み、持病の治療のため、毎月船で本土の病院へ通っている。</td></tr><tr><td class="who2">Cさん</td><td>年収は平均くらい。外国から来て日本で働いている。日本語の文書が読めず、使える支援制度があっても知る方法がない。</td></tr></table>'},
+  {type:'choice',k:'who',multi:true,label:'基本的な潜在能力が奪われている（貧困に近い）のは誰か。あてはまる人をすべて選ぼう。',opts:['Aさん','Bさん','Cさん']},
+  {type:'text',k:'why',label:'理由（本文の言葉を用いて書こう）'}]},
+{id:'q3',n:'3',t:'「お金を持っている人」の例',sec:0,body:'筆者は、わざわざ「お金を持っている人」の例を挙げている。',
+ hl:{ask:'本文から「お金を持っている人」の例を探して、線を引こう。'},
+ parts:[{type:'choice',k:'a',label:'① この例を本文から丸ごと消しても、センの主張は読者に十分伝わると思うか。',opts:['伝わる','伝わらない']},
+  {type:'choice',k:'b',col:true,label:'② 筆者が「お金を持っている人」の例を選んだ理由として、最も適当なものを選ぼう。',opts:['ア　お金持ちでも病気になるという例のほうが、健康の大切さを強く訴えられるから。','イ　所得が低い人の例を出すと、読者が貧困を他人事だと思ってしまうから。','ウ　高所得でも貧困になりうる例のほうが、所得だけでは不十分だと強く示せるから。','エ　離島の医療不足の例のほうが、地方の過疎化の深刻さを強く訴えられるから。']}]},
+{id:'q4',n:'4',t:'言葉を入れ替えたら？',sec:1,body:'筆者の〝溜め〟という言葉を、次のどれかに入れ替えるとする。',
+ hl:{ask:'まず、〝溜め〟がどんなものかを説明している文に線を引こう。'},
+ parts:[{type:'choice',k:'w',label:'本文の意味から最もズレてしまうのはどれか。',opts:['貯金','余裕','セーフティネット']},
+  {type:'text',k:'why',label:'理由（本文の言葉を用いて書こう）'}]},
+{id:'q5',n:'5',t:'二人の若者',sec:1,body:'DさんとEさんは十九歳。同じ店でアルバイトをしていたが、ある日その店が突然閉店し、二人とも仕事を失った。',
+ hl:{ask:'本文で〝溜め〟の種類が説明されているところを探して、線を引こう。'},
+ parts:[{type:'info',html:'<p style="margin:0 0 6px"><b>Dさん</b>　親と同居している。アルバイト代は趣味にほとんど使ってしまい、貯金はない。店が閉まったことを話すと、親は「次が決まるまで、焦らず探せばいい」と言ってくれた。部活の先輩からは「うちの店で人を募集しているよ」と連絡があった。Dさんは「まあ、何とかなるか」と思っている。</p><p style="margin:0"><b>Eさん</b>　家族とは疎遠で、一人暮らしをしている。家賃と食費でアルバイト代はほぼ消え、貯金は三万円ほど。スマホには百人以上の連絡先が入っているが、お金や仕事のことを相談できる相手は思い浮かばない。最近は「どうせ自分なんて」と思うことが増えた。</p>'},
+  {type:'fill',k:'kind',n:3,suffix:'〝溜め〟',label:'① 「（　）〝溜め〟」の形になるように、本文から抜き出そう。'},
+  {type:'table',k:'tb',rows:['Dさん','Eさん'],cols:['①の一つめ','①の二つめ','①の三つめ'],label:'② 二人の文章から〝溜め〟にあたるものを探し、①の種類に分けて書こう。なければ×。'},
+  {type:'choice',k:'op',label:'③ Dさんは先輩の紹介で月給制の仕事に就いた。Eさんは月給制ではなく、時給の安い日払いの仕事を選んだ。「Eさんの判断ミスだ」という意見に賛成か。',opts:['賛成','反対']},
+  {type:'text',k:'why',label:'理由（Dさんと比べながら、本文の言葉を用いて書こう）'}]},
+{id:'q6',n:'6',t:'○×判定',sec:1,body:'次の文が本文の内容に合っていれば○、合っていなければ×を選ぼう。',
+ hl:{ask:'判定の決め手になった本文の文に線を引こう。'},
+ parts:[{type:'items',k:'ox',opts:['○','×'],rows:[['a','〝溜め〟とは、お金のことを抽象的に言い換えた言葉である。'],['b','不安定な仕事でも、親と同居していれば〝溜め〟を持っていると言える。'],['c','〝溜め〟を失っていく過程は、選択肢を失っていく過程でもある。'],['d','自信や自尊心は、〝溜め〟の中で真っ先に失われるものである。'],['e','記者が仕事に戻れたのは、本人の努力だけによるものだった。']]}]},
+{id:'q7',n:'7',t:'図で考えよう',sec:2,body:'図ア〜ウは、〝溜め〟の量が違う三人が、人生の分かれ道に立っている様子である。扉の数は、その人が実際に選べる道の数。',
+ hl:{ask:'「自己責任論」の前提と、「貧困」の考え方が書かれているところに線を引こう。'},
+ parts:[{type:'figs'},
+  {type:'choice',k:'a',label:'① 本文の「自己責任論」の前提を表しているのは、どの図か。',opts:['図ア','図イ','図ウ']},
+  {type:'choice',k:'b',label:'② 本文の「貧困」の考え方を表しているのは、どの図か。',opts:['図ア','図イ','図ウ']},
+  {type:'text',k:'c',label:'③ ①と②の図を比べて、「両者は相容れない」とはどういうことかを説明しよう。'}]},
+{id:'q8',n:'8',t:'一つの記号に注目',sec:2,body:'第三段落の終わりに「総合的に〝溜め〟を奪われた／失った状態」とある。どちらか一方だけを残すとしたら、どちらを残すべきか。',
+ hl:{ask:'「奪われた／失った」が出てくる文に線を引こう。第二段落にも似た言い方がないか探してみよう。'},
+ parts:[{type:'choice',k:'w',label:'残すべきだと思うもの',opts:['奪われた','失った','どちらも必要']},
+  {type:'text',k:'why',label:'理由（本文の言葉を用いて書こう）'}]},
+{id:'q9',n:'9',t:'見出しを比べよう',sec:2,body:'この文章を紹介するネット記事の見出しとして、次のA〜Dの案が出された。問7の図を思い出しながら、本文の内容を最も正確に伝えている見出しを選ぼう。',
+ hl:{ask:'文章全体の結論が書かれている文に線を引こう。'},
+ parts:[{type:'choice',k:'w',col:true,label:'最も正確な見出し',opts:['A　「貧乏なのは本人のせいじゃない！専門家が断言」','B　「お金があっても貧困？〝溜め〟で考える新しい貧困論」','C　「貧困とは『選べない』こと　自己責任論の前提を問う」','D　「貯金ゼロは自己責任では済まされない時代へ」']},
+  {type:'text',k:'why',label:'理由（本文の言葉を用いて書こう）'}]},
+{id:'q10',n:'10',t:'もう一度投票',sec:null,body:'問0の意見に、もう一度二人それぞれ答えよう。',
+ hl:{ask:'理由に使う本文の言葉に線を引こう。'},
+ parts:[{type:'info',html:'「生活が苦しくなるのは、本人の努力不足によるところが大きい」'},
+  {type:'choice',k:'a',label:'@0',opts:YN,free:true},{type:'choice',k:'b',label:'@1',opts:YN,free:true},
+  {type:'choice',k:'ch',label:'問0から考えは変わったか（二人で話し合って）',opts:['二人とも変わった','一人だけ変わった','二人とも変わらない']},
+  {type:'text',k:'why',label:'変わった人も変わらなかった人も、本文の言葉を用いて理由を書こう。'}]}
+];
+
+/* ---------- 状態（このブラウザに保存） ---------- */
+let ME={cls:'',no:'',names:['','']};
+try{Object.assign(ME,JSON.parse(localStorage.getItem('hinkon-pair-me')||'{}'))}catch(e){}
+let S={q:{}};
+let CUR=0,VERT=true,OTHERS=true,SEL=null;
+const key=()=>`hinkon-pair-k${ME.cls}-p${ME.no}`;
+const qs=id=>S.q[id]||(S.q[id]={hl:[],v:{}});
+const nm=i=>ME.names[i]||(i?'二人め':'一人め');
+const app=document.getElementById('app');
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1800)};
+function load(){try{S=JSON.parse(localStorage.getItem(key())||'null')||{q:{}}}catch(e){S={q:{}}}if(!S.q)S.q={}}
+function save(){try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){}}
+function touch(){save();paintTabs()}
+
+/* ---------- 画面：登録 ---------- */
+function renderSetup(){
+  const cls=Array.from({length:10},(_,i)=>i+1),pr=Array.from({length:25},(_,i)=>i+1);
+  app.innerHTML=`<div class="top"><div><h1>「貧困は自己責任なのか」ペア読解ノート</h1><p class="sub">論理国語　湯浅誠　思考力プリントの問いに、ペアで答えていきます。</p></div></div>
+  <div class="sheet setup"><h2>ペアを登録しよう</h2>
+  <p class="sub">書いた内容はこのブラウザに自動で保存されます。最後にPDFで保存して提出しよう。</p>
+  <div class="form">
+   <label>組<select id="s-cls"><option value="">選ぶ</option>${cls.map(c=>`<option ${String(ME.cls)===String(c)?'selected':''}>${c}</option>`).join('')}</select></label>
+   <label>ペア番号<select id="s-no"><option value="">選ぶ</option>${pr.map(c=>`<option ${String(ME.no)===String(c)?'selected':''}>${c}</option>`).join('')}</select></label>
+   <label>一人めの名前<input id="s-n0" value="${esc(ME.names[0])}" placeholder="例　山田"></label>
+   <label>二人めの名前<input id="s-n1" value="${esc(ME.names[1])}" placeholder="例　佐藤"></label>
+  </div>
+  <button class="main" id="s-go">ノートを開く</button><p class="msg err" id="s-msg"></p>
+  <ul class="steps"><li><b>1</b>　本文に線を引く</li><li><b>2</b>　線を手がかりに答える</li><li><b>3</b>　PDFで保存して提出</li></ul></div>`;
+  app.querySelector('#s-go').onclick=()=>{
+    const c=app.querySelector('#s-cls').value,n=app.querySelector('#s-no').value;
+    const n0=app.querySelector('#s-n0').value.trim(),n1=app.querySelector('#s-n1').value.trim();
+    if(!c||!n){app.querySelector('#s-msg').textContent='組とペア番号を選んでください。';return}
+    if(!n0||!n1){app.querySelector('#s-msg').textContent='二人の名前を入力してください。';return}
+    ME={cls:c,no:n,names:[n0,n1]};
+    try{localStorage.setItem('hinkon-pair-me',JSON.stringify(ME))}catch(e){}
+    load();renderWork();
+  };
+}
+
+/* ---------- 画面：ノート ---------- */
+function renderWork(){
+  SEL=null;
+  app.innerHTML=`<div class="top"><div><h1>「貧困は自己責任なのか」ペア読解ノート</h1><p class="sub">まず本文に線を引き、その線を手がかりに答えよう。</p></div>
+   <div class="who"><span class="badge"><b>${esc(ME.cls)}組　ペア${esc(ME.no)}</b>　${esc(ME.names.filter(Boolean).join('・'))}</span>
+   <button class="btn pdf" id="pdf">PDFで保存</button><button class="btn" id="chg">登録を変える</button></div></div>
+  <p class="msg" id="p-msg" style="text-align:right;margin:-6px 0 8px"></p>
+  <nav class="tabs" id="tabs" aria-label="問い"></nav>
+  <div class="work"><section class="sheet qp" id="qp"></section>
+   <section class="sheet tp"><div class="tbar">
+    <button class="tog" id="oth">ほかの問いの線</button>
+    <div class="jump">${SECN.map((s,i)=>`<button data-j="${i}">${s}</button>`).join('')}</div></div>
+    <p class="hint" id="hint"></p><div class="txt" id="txt"></div></section></div>`;
+  app.querySelector('#chg').onclick=()=>{save();SEL=null;renderSel();renderSetup()};
+  app.querySelector('#pdf').onclick=makePDF;
+  app.querySelector('#oth').onclick=()=>{OTHERS=!OTHERS;paintBar();paintText()};
+  app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>scrollToIdx(PSTART[SECSTART[+b.dataset.j]],true));
+  document.onkeydown=e=>{if(e.key==='Escape'&&SEL){SEL=null;paintText();renderSel()}};
+  buildText();paintBar();paintTabs();renderPanel();
+}
+function paintBar(){
+  const s=(id,on)=>app.querySelector(id).setAttribute('aria-pressed',on);
+  s('#oth',OTHERS);
+  app.querySelector('#hint').textContent='長押ししてからなぞると範囲を選べます（マウスはそのままドラッグ）。朱の丸で範囲を調整し、「線を引く」で決定。引いた線をタップすると、直したり消したりできます。';
+}
+function paintTabs(){
+  const el=document.getElementById('tabs');if(!el)return;
+  el.innerHTML=Q.map((q,i)=>{const s=qs(q.id),n=s.hl.length,a=answered(q);
+    return `<button class="tab ${i===CUR?'cur':''} ${a?'done':''}" data-t="${i}" aria-current="${i===CUR}"><b>問${q.n}</b><small>${a?'回答済み':q.hl?(n?`線 ${n}本`:'未着手'):'投票'}</small></button>`}).join('');
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>go(+b.dataset.t));
+}
+function go(i){CUR=i;SEL=null;paintTabs();renderPanel();paintText();renderSel();const q=Q[CUR];if(q.sec!=null)scrollToIdx(PSTART[SECSTART[q.sec]],false)}
+function answered(q){const v=qs(q.id).v;return q.parts.filter(p=>p.k).every(p=>{const x=v[p.k];
+  if(Array.isArray(x))return x.some(Boolean);if(x&&typeof x==='object')return Object.values(x).some(Boolean);return !!(x&&String(x).trim())})}
+
+/* ---------- 本文の描画 ---------- */
+let SP=[];
+function buildText(){
+  const t=document.getElementById('txt');t.classList.toggle('v',VERT);
+  let h=`<p class="ttl">貧困は自己責任なのか</p><p class="au">湯浅　誠</p>`;
+  PARAS.forEach((p,pi)=>{if(SECSTART.includes(pi))h+=`<h4>${SECN[p[0]]}</h4>`;
+    const o=PSTART[pi];h+=`<p data-p="${pi}"><span class="pn">${pi+1}</span>${[...p[1]].map((c,j)=>`<span data-i="${o+j}">${esc(c)}</span>`).join('')}</p>`});
+  t.innerHTML=h;t.onscroll=placeSel;SP=[...t.querySelectorAll('span[data-i]')];SP.forEach(s=>s._c='');
+  paintText();bindDrag(t);
+}
+function cover(hl,arr,val){hl.forEach(([a,b])=>{for(let i=a;i<=b;i++)arr[i]=val})}
+let PV=null;
+function paintText(){
+  if(!SP.length)return;
+  const m=new Uint8Array(TEXT.length),q=Q[CUR];
+  if(OTHERS)Q.forEach(x=>{if(x.id!==q.id)cover(qs(x.id).hl,m,1)});
+  cover(qs(q.id).hl,m,2);
+  const r=PV||(SEL&&[SEL.a,SEL.b]);if(r)for(let i=r[0];i<=r[1];i++)m[i]=3;
+  SP.forEach((s,i)=>{const c=['','o','c','pv'][m[i]];if(s._c!==c){s.className=c;s._c=c}});
+}
+
+/* ---------- マーカー：なぞる → 確認バーで決定 ---------- */
+function idxAt(x,y){for(const el of document.elementsFromPoint(x,y)){if(el.matches&&el.matches('span[data-i]'))return +el.dataset.i}return -1}
+function bindDrag(t){
+  let st=-1,moved=false,id=null,lx=0,ly=0,sx=0,sy=0,raf=0,last=-1,on=false,tm=0,mouse=false;
+  const reset=()=>{clearTimeout(tm);on=false;st=-1;id=null};
+  const begin=()=>{on=true;PV=[st,st];paintText();try{t.setPointerCapture(id)}catch(x){}pop.hidden=true};
+  t.addEventListener('touchmove',e=>{if(on)e.preventDefault()},{passive:false});
+  t.oncontextmenu=e=>e.preventDefault();
+  t.onpointerdown=e=>{if(!Q[CUR].hl||id!==null)return;const i=idxAt(e.clientX,e.clientY);if(i<0)return;
+    st=i;last=i;moved=false;on=false;id=e.pointerId;sx=lx=e.clientX;sy=ly=e.clientY;mouse=e.pointerType==='mouse';
+    if(mouse){e.preventDefault();begin()}else{clearTimeout(tm);tm=setTimeout(()=>{if(id!==null)begin()},380)}};
+  t.onpointermove=e=>{if(e.pointerId!==id)return;lx=e.clientX;ly=e.clientY;
+    if(!on){if(Math.hypot(lx-sx,ly-sy)>10)reset();return}
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!on)return;const r=t.getBoundingClientRect(),E=36;
+      if(lx<r.left+E)t.scrollLeft-=14;else if(lx>r.right-E)t.scrollLeft+=14;
+      const i=idxAt(lx,ly);if(i>=0&&i!==last){last=i;if(i!==st)moved=true;PV=[Math.min(st,i),Math.max(st,i)];paintText()}})};
+  t.onpointerup=e=>{if(e.pointerId!==id)return;try{t.releasePointerCapture(id)}catch(x){}
+    const r=PV,s=qs(Q[CUR].id),k=s.hl.findIndex(([a,b])=>st>=a&&st<=b);PV=null;
+    if(on&&moved&&r)SEL={a:r[0],b:r[1],k:-1,oa:r[0],ob:r[1]};
+    else if(k>=0)SEL={a:s.hl[k][0],b:s.hl[k][1],k,oa:s.hl[k][0],ob:s.hl[k][1]};
+    else if(on&&!mouse)SEL={a:st,b:st,k:-1,oa:st,ob:st};
+    else SEL=null;
+    reset();paintText();renderSel()};
+  t.onpointercancel=e=>{if(e.pointerId!==id)return;PV=null;reset();paintText()};
+}
+let armT=0,KD=null;
+const kA=document.getElementById('kA'),kB=document.getElementById('kB'),pop=document.getElementById('pop');
+function commit(){const s=qs(Q[CUR].id);let {a,b}=SEL;
+  const base=SEL.k>=0?s.hl.filter((_,i)=>i!==SEL.k):s.hl;const keep=[];
+  base.forEach(h=>{if(h[1]<a-1||h[0]>b+1)keep.push(h);else{a=Math.min(a,h[0]);b=Math.max(b,h[1])}});
+  keep.push([a,b]);keep.sort((x,y)=>x[0]-y[0]);s.hl=keep;const ed=SEL.k>=0;SEL=null;touch();paintText();renderSel();renderPanel();toast(ed?'線を直しました':'線を引きました')}
+function renderSel(){
+  if(!SEL){kA.hidden=kB.hidden=pop.hidden=true;return}
+  const edit=SEL.k>=0,changed=SEL.a!==SEL.oa||SEL.b!==SEL.ob;
+  pop.innerHTML=edit?`${changed?'<button class="ok" id="p-ok">この範囲に直す</button>':''}<button id="p-rm">消す</button><button id="p-x">閉じる</button>`
+    :`<button class="ok" id="p-ok">線を引く</button><button id="p-x">やめる</button>`;
+  const ok=pop.querySelector('#p-ok');if(ok)ok.onclick=commit;
+  pop.querySelector('#p-x').onclick=()=>{SEL=null;paintText();renderSel()};
+  const rm=pop.querySelector('#p-rm');
+  if(rm)rm.onclick=()=>{const s=qs(Q[CUR].id);s.hl.splice(SEL.k,1);SEL=null;touch();paintText();renderSel();renderPanel();toast('線を消しました')};
+  kA.hidden=kB.hidden=false;pop.hidden=!!KD;placeSel()}
+function placeSel(){
+  if(!SEL||!SP.length)return;
+  const t=document.getElementById('txt');if(!t)return;const tr=t.getBoundingClientRect();
+  const ra=SP[SEL.a].getBoundingClientRect(),rb=SP[SEL.b].getBoundingClientRect();
+  const inside=r=>r.right>tr.left&&r.left<tr.right&&r.bottom>tr.top&&r.top<tr.bottom;
+  const put=(k,x,y,show)=>{k.style.left=x+'px';k.style.top=y+'px';k.style.visibility=show?'visible':'hidden'};
+  if(VERT){put(kA,ra.left+ra.width/2,ra.top-11,inside(ra));put(kB,rb.left+rb.width/2,rb.bottom+11,inside(rb))}
+  else{put(kA,ra.left-4,ra.bottom+12,inside(ra));put(kB,rb.right+4,rb.bottom+12,inside(rb))}
+  if(pop.hidden)return;
+  const w=pop.offsetWidth,h=pop.offsetHeight,vw=innerWidth,vh=innerHeight;let x,y;
+  const top=Math.min(ra.top,rb.top),bot=Math.max(ra.bottom,rb.bottom),lft=Math.min(ra.left,rb.left),rgt=Math.max(ra.right,rb.right);
+  if(VERT){x=ra.right+16;if(x+w>vw-8||x+w>tr.right)x=lft-16-w;y=ra.top}
+  else{x=ra.left;y=top-h-14;if(y<tr.top)y=bot+34}
+  x=Math.max(8,Math.min(vw-w-8,x));y=Math.max(Math.max(8,tr.top),Math.min(Math.min(vh,tr.bottom)-h-8,y));
+  pop.style.left=x+'px';pop.style.top=y+'px';pop.style.visibility=(inside(ra)||inside(rb))?'visible':'hidden'}
+addEventListener('resize',placeSel);addEventListener('scroll',placeSel,{passive:true});
+[[kA,'a'],[kB,'b']].forEach(([k,w])=>{let off=null,raf=0,lx=0,ly=0;
+  k.onpointerdown=e=>{if(!SEL)return;e.preventDefault();e.stopPropagation();k.setPointerCapture(e.pointerId);
+    const r=SP[SEL[w]].getBoundingClientRect();off={x:e.clientX-(r.left+r.width/2),y:e.clientY-(r.top+r.height/2)};KD=w;pop.hidden=true};
+  k.onpointermove=e=>{if(!off)return;lx=e.clientX-off.x;ly=e.clientY-off.y;
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!off||!SEL)return;const t=document.getElementById('txt'),tr=t.getBoundingClientRect(),E=30;
+      if(VERT){if(lx<tr.left+E)t.scrollLeft-=12;else if(lx>tr.right-E)t.scrollLeft+=12}else{if(ly<tr.top+E)t.scrollTop-=12;else if(ly>tr.bottom-E)t.scrollTop+=12}
+      const i=idxAt(lx,ly);if(i<0)return;
+      if(w==='a'){if(i<=SEL.b&&i!==SEL.a){SEL.a=i;paintText();placeSel()}}else{if(i>=SEL.a&&i!==SEL.b){SEL.b=i;paintText();placeSel()}}})};
+  const up=e=>{if(!off)return;off=null;KD=null;try{k.releasePointerCapture(e.pointerId)}catch(x){}renderSel()};
+  k.onpointerup=up;k.onpointercancel=up});
+function scrollToIdx(i,flash){const s=SP[i];if(!s)return;
+  s.scrollIntoView({behavior:'smooth',block:VERT?'nearest':'center',inline:VERT?'center':'nearest'});
+  if(flash){s.classList.remove('fl');void s.offsetWidth;s.classList.add('fl');setTimeout(()=>s.classList.remove('fl'),1000)}}
+const snip=([a,b])=>TEXT.slice(a,b+1);
+
+/* ---------- 設問パネル ---------- */
+function renderPanel(){
+  const q=Q[CUR],s=qs(q.id),el=document.getElementById('qp');
+  const have=s.hl.length,ok=!q.hl||have>0;
+  const lab=l=>l==='@0'?esc(nm(0)):l==='@1'?esc(nm(1)):esc(l);
+  const part=p=>{
+    if(p.type==='info')return `<div class="info">${p.html}</div>`;
+    if(p.type==='figs'){const F=[['図ア',[3,3,3]],['図イ',[3,2,1]],['図ウ',[1,1,1]]],L=['多い','ふつう','少ない'];
+      return `<div class="figs">${F.map(([n,d])=>`<div class="fg"><b>${n}</b>${d.map((c,j)=>`<div class="fr"><span>〝溜め〟${L[j]}</span><span class="doors">${'<i></i>'.repeat(c)}</span></div>`).join('')}</div>`).join('')}</div>`}
+    const lock=q.hl&&!p.free?' data-lock="1"':'';
+    if(p.type==='choice')return `<div class="part"${lock}><p class="plab">${lab(p.label)}</p><div class="ops ${p.col?'col':''}">${p.opts.map(o=>`<button class="op" data-k="${p.k}" data-o="${esc(o)}" ${p.multi?'data-m="1"':''} aria-pressed="false">${esc(o)}</button>`).join('')}</div></div>`;
+    if(p.type==='items')return `<div class="part"${lock}>${p.legend?`<p class="legend">${esc(p.legend)}</p>`:''}<div class="items">${p.rows.map(([r,tx])=>`<div class="irow"><p><b>${r}</b>${esc(tx)}</p><div class="ops">${p.opts.map(o=>`<button class="op" data-k="${p.k}" data-r="${r}" data-o="${o}" aria-pressed="false">${o}</button>`).join('')}</div></div>`).join('')}</div></div>`;
+    if(p.type==='text')return `<div class="part"${lock}><p class="plab">${esc(p.label)}</p><textarea data-k="${p.k}" id="${q.id}-${p.k}"></textarea></div>`;
+    if(p.type==='fill')return `<div class="part"${lock}><p class="plab">${esc(p.label)}</p><div class="fills">${Array.from({length:p.n},(_,j)=>`<label><input class="fin" data-k="${p.k}" data-j="${j}" id="${q.id}-${p.k}-${j}">${esc(p.suffix)}</label>`).join('')}</div></div>`;
+    if(p.type==='table')return `<div class="part"${lock}><p class="plab">${esc(p.label)}</p><div class="tbl"><table><tr><th></th>${p.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${p.rows.map((r,ri)=>`<tr><th>${esc(r)}</th>${p.cols.map((c,ci)=>`<td><textarea class="fin" rows="1" data-k="${p.k}" data-c="${ri}_${ci}" id="${q.id}-${p.k}-${ri}_${ci}"></textarea></td>`).join('')}</tr>`).join('')}</table></div></div>`;
+    return ''};
+  const infos=q.parts.filter(p=>p.type==='info'||p.type==='figs'),rest=q.parts.filter(p=>!(p.type==='info'||p.type==='figs'));
+  el.innerHTML=`<div class="qh"><span class="qn">問${q.n}</span><span class="qt">${esc(q.t)}</span>${q.sec!=null?`<button class="qsec" id="gosec">${SECN[q.sec]}を開く</button>`:''}</div>
+   <p class="qbody">${esc(q.body)}</p>${infos.map(part).join('')}
+   ${q.hl?`<div class="step hl ${ok?'ok':''}"><h3><span>① 本文に線を引く</span><span class="cnt">引いた線 ${have}本</span></h3><p class="ask">${esc(q.hl.ask)}</p>
+     ${have?`<ol class="snips">${s.hl.map((h,k)=>`<li><button class="snip" data-go="${k}" title="本文で確かめる">${esc(snip(h))}</button><button class="del" data-del="${k}">消す</button></li>`).join('')}</ol>`:'<p class="empty">まだ線がありません。本文をなぞって範囲を選ぼう。</p>'}</div>`:''}
+   <div class="step"><h3><span>${q.hl?'② 線を手がかりに答える':'答える'}</span></h3>${!ok?`<p class="lockmsg">本文に線を引くと答えられます。</p>`:''}${rest.map(part).join('')}</div>
+   <div class="nav"><button class="btn" id="prev" ${CUR?'':'disabled'}>前の問い</button><button class="btn" id="next" ${CUR<Q.length-1?'':'disabled'}>次の問い</button></div>`;
+  el.querySelectorAll('[data-lock]').forEach(d=>d.classList.add('ans'));
+  fillPanel();
+  const gs=el.querySelector('#gosec');if(gs)gs.onclick=()=>scrollToIdx(PSTART[SECSTART[q.sec]],true);
+  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const h=s.hl[+b.dataset.go];SEL={a:h[0],b:h[1],k:+b.dataset.go,oa:h[0],ob:h[1]};paintText();renderSel();scrollToIdx(h[0],true)});
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    s.hl.splice(+b.dataset.del,1);SEL=null;touch();paintText();renderSel();renderPanel();toast('線を消しました')});
+  el.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const k=b.dataset.k,o=b.dataset.o;
+    if(b.dataset.r){const v=s.v[k]||(s.v[k]={});v[b.dataset.r]=v[b.dataset.r]===o?'':o}
+    else if(b.dataset.m){const v=Array.isArray(s.v[k])?s.v[k]:[];s.v[k]=v.includes(o)?v.filter(x=>x!==o):[...v,o]}
+    else s.v[k]=s.v[k]===o?'':o;
+    touch();fillPanel()});
+  el.querySelectorAll('textarea,.fin').forEach(inp=>inp.oninput=()=>{const k=inp.dataset.k;
+    if(inp.dataset.j!=null){const v=Array.isArray(s.v[k])?s.v[k]:['','',''];v[+inp.dataset.j]=inp.value;s.v[k]=v}
+    else if(inp.dataset.c){const v=s.v[k]&&typeof s.v[k]==='object'?s.v[k]:{};v[inp.dataset.c]=inp.value;s.v[k]=v}
+    else s.v[k]=inp.value;grow(inp);touch()});
+  el.querySelectorAll('textarea.fin[data-c]').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)e.preventDefault()}));
+  el.querySelector('#prev').onclick=()=>go(CUR-1);
+  el.querySelector('#next').onclick=()=>go(CUR+1);
+}
+function fillPanel(){
+  const el=document.getElementById('qp');if(!el)return;const q=Q[CUR],s=qs(q.id);
+  const ok=!q.hl||s.hl.length>0;
+  el.querySelectorAll('[data-lock]').forEach(d=>d.classList.toggle('lock',!ok));
+  el.querySelectorAll('.op').forEach(b=>{const v=s.v[b.dataset.k];let on;
+    if(b.dataset.r)on=!!(v&&v[b.dataset.r]===b.dataset.o);else if(b.dataset.m)on=Array.isArray(v)&&v.includes(b.dataset.o);else on=v===b.dataset.o;
+    b.setAttribute('aria-pressed',on)});
+  el.querySelectorAll('textarea,.fin').forEach(inp=>{if(inp===document.activeElement)return;const v=s.v[inp.dataset.k];
+    inp.value=inp.dataset.j!=null?((v||[])[+inp.dataset.j]||''):inp.dataset.c?((v||{})[inp.dataset.c]||''):(v||'')});
+  requestAnimationFrame(()=>el.querySelectorAll('textarea.fin[data-c]').forEach(grow));
+}
+function grow(t){if(!t.matches||!t.matches('textarea.fin[data-c]'))return;t.style.height='auto';t.style.height=Math.max(44,t.scrollHeight)+'px'}
+addEventListener('resize',()=>document.querySelectorAll('textarea.fin[data-c]').forEach(grow));
+
+/* ---------- PDFで保存 ---------- */
+const PW=1754,PH=1240,FM='"Shippori Mincho",serif',FG='"Zen Kaku Gothic New",sans-serif';
+const C={ink:'#1b1b1f',mute:'#6b6a66',line:'#dcd8cc',shu:'#d23a1e',ai:'#1f4f8f',mk:'#ffe27a'};
+function loadJsPDF(){return new Promise((res,rej)=>{if(window.jspdf)return res(window.jspdf);const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>window.jspdf?res(window.jspdf):rej(new Error('jspdf'));s.onerror=()=>rej(new Error('jspdf'));document.head.appendChild(s)})}
+const NOHEAD='、。，．」』）〕】〟！？・ーぁぃぅぇぉっゃゅょァィゥェォッャュョ';
+function wrap(x,t,w){const out=[];let line='';for(const ch of String(t)){if(ch==='\n'){out.push(line);line='';continue}
+  if(x.measureText(line+ch).width>w&&line){if(NOHEAD.includes(ch)){line+=ch;continue}out.push(line);line=ch}else line+=ch}out.push(line);return out}
+function valText(q,p,v){const x=v[p.k];
+  if(p.type==='items')return p.rows.map(([r])=>`${r}（${(x&&x[r])||'　'}）`).join('　');
+  if(p.type==='fill')return (Array.isArray(x)?x:[]).map(t=>`（${t||'　'}）${p.suffix}`).join('　');
+  if(p.type==='table')return p.rows.map((r,ri)=>`${r}　`+p.cols.map((c,ci)=>`（${(x&&x[`${ri}_${ci}`])||'　'}）`).join('　')).join('\n');
+  if(Array.isArray(x))return x.join('、');return x||''}
+async function makePDF(){
+  const btn=document.getElementById('pdf'),msg=document.getElementById('p-msg'),say=(t,c='')=>{msg.textContent=t;msg.className='msg '+c};
+  btn.disabled=true;say('PDFを作成しています…');
+  try{
+    const dl=window.claude&&typeof window.claude.use==='function'?await window.claude.use('downloads'):null;
+    const fw=t=>String(t).replace(/[!-~ ]/g,ch=>ch===' '?'　':String.fromCharCode(ch.charCodeAt(0)+0xFEE0));
+    const all=fw(Q.map(q=>q.t+q.body+JSON.stringify(qs(q.id).v)+JSON.stringify(q.parts)).join('')+ME.names.join('')+TEXT+'ペア読解ノート組番引いた線未記入作成日時なし0123456789');
+    const [{jsPDF}]=await Promise.all([loadJsPDF(),Promise.all([document.fonts.load(`500 21px ${FM}`,all),document.fonts.load(`800 40px ${FM}`,all),document.fonts.load(`500 18px ${FG}`,all),document.fonts.load(`700 18px ${FG}`,all)]).catch(()=>{})]);
+    const TOP=90,BOT=PH-110,L=100,R=PW-100,ROT='ー－―‐～〜…‥（）「」『』【】〔〕〈〉《》［］＝→：〝〟｛｝＜＞',PUN='、。，．';
+    const pages=[];let X,x;
+    const page=()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;X=c.getContext('2d');X.fillStyle='#fff';X.fillRect(0,0,PW,PH);X.textAlign='center';X.textBaseline='middle';pages.push(c);x=R};
+    const need=w=>{if(x-w<L)page()};
+    const drawCol=(chars,cx,y0,fs,font,colorAt,i0,bgAt,tagAt,pitch)=>chars.forEach((ch,k)=>{const cy=y0+k*fs+fs/2;
+      if(bgAt&&bgAt(i0+k)){X.fillStyle='#fbeea0';X.fillRect(cx-fs*.62,cy-fs/2-.5,fs*1.24,fs+1)}
+      const tg=tagAt&&tagAt(i0+k);if(tg){X.save();X.font=`700 12px ${FG}`;X.fillStyle=C.shu;X.textAlign='left';X.fillText(tg,cx+pitch/2-14,cy-fs*.2);X.restore();X.textAlign='center'}
+      X.font=font;X.fillStyle=colorAt(i0+k);
+      if(ROT.includes(ch)){X.save();X.translate(cx,cy);X.rotate(Math.PI/2);X.fillText(ch,0,0);X.restore()}
+      else if(PUN.includes(ch))X.fillText(ch,cx+fs*.55,cy-fs*.55);else X.fillText(ch,cx,cy)});
+    const vpara=(t,{fs,font,color,lh=1.8,indent=0,colorAt,bgAt,tagAt})=>{const chars=[...fw(t)],n=Math.max(1,Math.floor((BOT-TOP)/fs)-indent);
+      const cols=[];let cur=[];chars.forEach(ch=>{if(cur.length>=n&&!NOHEAD.includes(ch)){cols.push(cur);cur=[]}cur.push(ch)});cols.push(cur);
+      const pitch=fs*lh;let idx=0;cols.forEach(c=>{need(pitch);drawCol(c,x-pitch/2,TOP+indent*fs,fs,font,colorAt||(()=>color),idx,bgAt,tagAt,pitch);idx+=c.length;x-=pitch})};
+    const gap=w=>{x-=w};
+    const rule=()=>{need(34);X.strokeStyle=C.line;X.lineWidth=1.5;X.beginPath();X.moveTo(x-16,TOP);X.lineTo(x-16,BOT);X.stroke();x-=34};
+    page();
+    const now=new Date(),ds=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日　${now.getHours()}時${String(now.getMinutes()).padStart(2,'0')}分`;
+    vpara('「貧困は自己責任なのか」ペア読解ノート',{fs:40,font:`800 40px ${FM}`,color:C.ink,lh:1.6});gap(8);
+    vpara(`${ME.cls}組　ペア${ME.no}　${ME.names.join('・')}`,{fs:22,font:`700 22px ${FG}`,color:C.ink,lh:1.7});
+    vpara(`作成日時　${ds}`,{fs:18,font:`500 18px ${FG}`,color:C.mute,lh:1.7});gap(12);rule();
+    Q.forEach(q=>{const s=qs(q.id),head=`問${q.n}`;
+      need(200);vpara(`${head}　${q.t}`,{fs:28,font:`800 28px ${FM}`,lh:1.7,colorAt:i=>i<head.length?C.shu:C.ink});
+      vpara(q.body,{fs:18,font:`500 18px ${FG}`,color:C.mute,lh:1.75});gap(6);
+      if(q.hl){vpara(`本文に引いた線（${s.hl.length}本）`,{fs:18,font:`700 18px ${FG}`,color:C.ink,lh:1.75});
+        if(!s.hl.length)vpara('（なし）',{fs:18,font:`500 18px ${FG}`,color:C.mute,indent:1});
+        s.hl.forEach(h=>vpara('「'+snip(h)+'」',{fs:21,font:`500 21px ${FM}`,color:C.ink,indent:1,lh:1.75}));gap(6)}
+      q.parts.filter(p=>p.k).forEach(p=>{const lb=p.label==='@0'?nm(0):p.label==='@1'?nm(1):(p.label||(p.type==='items'?'答え':''));
+        vpara(lb,{fs:17,font:`500 17px ${FG}`,color:C.mute,lh:1.7});const val=valText(q,p,s.v);
+        if(val&&String(val).trim())String(val).split('\n').forEach(l=>vpara(l,{fs:21,font:`500 21px ${FG}`,color:C.ink,indent:1,lh:1.75}));
+        else vpara('（未記入）',{fs:19,font:`500 19px ${FG}`,color:C.shu,indent:1,lh:1.75});gap(4)});
+      gap(6);rule()});
+    // 付録：本文と、線を引いた箇所
+    const mark=new Map(),tag=new Map();
+    Q.forEach(q=>{if(!q.hl)return;qs(q.id).hl.forEach(([a,b])=>{for(let i=a;i<=b;i++)mark.set(i,1);const t=tag.get(a);tag.set(a,(t?t+'・':'')+'問'+q.n)})});
+    page();
+    vpara('本文（線を引いた箇所）',{fs:32,font:`800 32px ${FM}`,color:C.ink,lh:1.6});
+    vpara('黄色の部分が、このペアが本文に引いた線。上の小さな数字は、その線を引いた問いの番号。',{fs:17,font:`500 17px ${FG}`,color:C.mute,lh:1.7});gap(14);
+    PARAS.forEach((pp,pi)=>{if(SECSTART.includes(pi)){gap(10);vpara(SECN[pp[0]],{fs:20,font:`700 20px ${FG}`,color:C.shu,lh:1.8});}
+      const o=PSTART[pi],fwT=fw(pp[1]);
+      vpara('　'+pp[1],{fs:20,font:`500 20px ${FM}`,color:C.ink,lh:2.05,bgAt:i=>i>0&&mark.has(o+i-1),tagAt:i=>i>0?tag.get(o+i-1):null})});
+    pages.forEach((c,k)=>{const g=c.getContext('2d');g.textAlign='center';g.textBaseline='middle';g.font=`500 15px ${FG}`;g.fillStyle=C.mute;g.fillText(`${ME.cls}組 ペア${ME.no}　${ME.names.join('・')}　${k+1} / ${pages.length}`,PW/2,PH-50)});
+    const doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape',compress:true});
+    pages.forEach((c,k)=>{if(k)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,297,210)});
+    const blob=doc.output('blob'),fname=`貧困は自己責任なのか_${ME.cls}組ペア${ME.no}_${ME.names.join('_')}.pdf`.replace(/[\\/:*?"<>|\s]+/g,'_');
+    if(!dl){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+      say(`「${fname}」をダウンロードしました。`,'ok');return}
+    try{await dl.save({filename:fname,data:blob});say(`「${fname}」を保存しました。`,'ok')}
+    catch(e){say(e&&e.code==='declined'?'保存がキャンセルされました。':'保存できませんでした。少し待ってからもう一度お試しください。','err')}
+  }catch(e){say('PDFを作成できませんでした。通信状況を確認して、もう一度お試しください。','err')}
+  finally{btn.disabled=false}
+}
+
+/* ---------- 起動 ---------- */
+if(ME.cls&&ME.no&&ME.names[0]&&ME.names[1]){load();renderWork()}else renderSetup();
+}
+</script>
+
+</body>
+</html>
