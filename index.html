@@ -43,7 +43,7 @@ h1{font:800 clamp(26px,4.4vw,38px)/1.1 "Shippori Mincho",serif;margin:0;letter-s
 /* setup */
 .setup{max-width:560px;margin:5vh auto 0;padding:24px}
 .setup h2{font:700 22px "Shippori Mincho",serif;margin:0 0 6px}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.form{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;margin:16px 0}.form .cl{grid-column:1/-1;max-width:7.5em}.form .pn{grid-column:1/-1;margin:6px 0 -6px;font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--ink)}
 .form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
 .form select,.form input{min-height:46px;font:500 17px "Zen Kaku Gothic New";padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .steps{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:12px 0 0;list-style:none;font-size:14px}
@@ -233,11 +233,12 @@ const Q=[
 ];
 
 /* ---------- 状態（このブラウザに保存） ---------- */
-let ME={cls:'',no:'',names:['','']};
-try{Object.assign(ME,JSON.parse(localStorage.getItem('hinkon-pair-me')||'{}'))}catch(e){}
+let ME={cls:'',nums:['',''],names:['','']};
+try{const m=JSON.parse(localStorage.getItem('hinkon-pair-me')||'{}');if(m&&Array.isArray(m.nums))Object.assign(ME,m);else if(m&&m.cls)ME.cls=m.cls}catch(e){}
+const who=(sep='・')=>ME.names.map((n,i)=>`${ME.nums[i]}番 ${n}`).join(sep);
 let S={q:{}};
 let CUR=0,VERT=true,OTHERS=true,SEL=null;
-const key=()=>`hinkon-pair-k${ME.cls}-p${ME.no}`;
+const key=()=>`hinkon-pair-k${ME.cls}-n${[...ME.nums].map(Number).sort((a,b)=>a-b).join('-')}`;
 const qs=id=>S.q[id]||(S.q[id]={hl:[],v:{}});
 const nm=i=>ME.names[i]||(i?'二人め':'一人め');
 const app=document.getElementById('app');
@@ -248,24 +249,30 @@ function touch(){save();paintTabs()}
 
 /* ---------- 画面：登録 ---------- */
 function renderSetup(){
-  const cls=Array.from({length:10},(_,i)=>i+1),pr=Array.from({length:25},(_,i)=>i+1);
+  const cls=Array.from({length:10},(_,i)=>i+1),pr=Array.from({length:45},(_,i)=>i+1);
+  const opt=(arr,v)=>`<option value="">選ぶ</option>`+arr.map(c=>`<option ${String(v)===String(c)?'selected':''}>${c}</option>`).join('');
   app.innerHTML=`<div class="top"><div><h1>「貧困は自己責任なのか」ペア読解ノート</h1><p class="sub">論理国語　湯浅誠　思考力プリントの問いに、ペアで答えていきます。</p></div></div>
   <div class="sheet setup"><h2>ペアを登録しよう</h2>
   <p class="sub">書いた内容はこのブラウザに自動で保存されます。最後にPDFで保存して提出しよう。</p>
   <div class="form">
-   <label>組<select id="s-cls"><option value="">選ぶ</option>${cls.map(c=>`<option ${String(ME.cls)===String(c)?'selected':''}>${c}</option>`).join('')}</select></label>
-   <label>ペア番号<select id="s-no"><option value="">選ぶ</option>${pr.map(c=>`<option ${String(ME.no)===String(c)?'selected':''}>${c}</option>`).join('')}</select></label>
-   <label>一人めの名前<input id="s-n0" value="${esc(ME.names[0])}" placeholder="例　山田"></label>
-   <label>二人めの名前<input id="s-n1" value="${esc(ME.names[1])}" placeholder="例　佐藤"></label>
+   <label class="cl">組<select id="s-cls">${opt(cls,ME.cls)}</select></label>
+   <p class="pn">一人め</p>
+   <label>出席番号<select id="s-m0">${opt(pr,ME.nums[0])}</select></label>
+   <label>名前<input id="s-n0" value="${esc(ME.names[0])}" placeholder="例　山田"></label>
+   <p class="pn">二人め</p>
+   <label>出席番号<select id="s-m1">${opt(pr,ME.nums[1])}</select></label>
+   <label>名前<input id="s-n1" value="${esc(ME.names[1])}" placeholder="例　佐藤"></label>
   </div>
   <button class="main" id="s-go">ノートを開く</button><p class="msg err" id="s-msg"></p>
   <ul class="steps"><li><b>1</b>　本文に線を引く</li><li><b>2</b>　線を手がかりに答える</li><li><b>3</b>　PDFで保存して提出</li></ul></div>`;
   app.querySelector('#s-go').onclick=()=>{
-    const c=app.querySelector('#s-cls').value,n=app.querySelector('#s-no').value;
+    const c=app.querySelector('#s-cls').value,m0=app.querySelector('#s-m0').value,m1=app.querySelector('#s-m1').value;
     const n0=app.querySelector('#s-n0').value.trim(),n1=app.querySelector('#s-n1').value.trim();
-    if(!c||!n){app.querySelector('#s-msg').textContent='組とペア番号を選んでください。';return}
+    if(!c){app.querySelector('#s-msg').textContent='組を選んでください。';return}
+    if(!m0||!m1){app.querySelector('#s-msg').textContent='二人の出席番号を選んでください。';return}
+    if(m0===m1){app.querySelector('#s-msg').textContent='二人の出席番号が同じになっています。';return}
     if(!n0||!n1){app.querySelector('#s-msg').textContent='二人の名前を入力してください。';return}
-    ME={cls:c,no:n,names:[n0,n1]};
+    ME={cls:c,nums:[m0,m1],names:[n0,n1]};
     try{localStorage.setItem('hinkon-pair-me',JSON.stringify(ME))}catch(e){}
     load();renderWork();
   };
@@ -275,7 +282,7 @@ function renderSetup(){
 function renderWork(){
   SEL=null;
   app.innerHTML=`<div class="top"><div><h1>「貧困は自己責任なのか」ペア読解ノート</h1><p class="sub">まず本文に線を引き、その線を手がかりに答えよう。</p></div>
-   <div class="who"><span class="badge"><b>${esc(ME.cls)}組　ペア${esc(ME.no)}</b>　${esc(ME.names.filter(Boolean).join('・'))}</span>
+   <div class="who"><span class="badge"><b>${esc(ME.cls)}組</b>　${esc(who())}</span>
    <button class="btn pdf" id="pdf">PDFで保存</button><button class="btn" id="chg">登録を変える</button></div></div>
   <p class="msg" id="p-msg" style="text-align:right;margin:-6px 0 8px"></p>
   <nav class="tabs" id="tabs" aria-label="問い"></nav>
@@ -494,7 +501,7 @@ async function makePDF(){
     page();
     const now=new Date(),ds=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日　${now.getHours()}時${String(now.getMinutes()).padStart(2,'0')}分`;
     vpara('「貧困は自己責任なのか」ペア読解ノート',{fs:40,font:`800 40px ${FM}`,color:C.ink,lh:1.6});gap(8);
-    vpara(`${ME.cls}組　ペア${ME.no}　${ME.names.join('・')}`,{fs:22,font:`700 22px ${FG}`,color:C.ink,lh:1.7});
+    vpara(`${ME.cls}組　${who('　')}`,{fs:22,font:`700 22px ${FG}`,color:C.ink,lh:1.7});
     vpara(`作成日時　${ds}`,{fs:18,font:`500 18px ${FG}`,color:C.mute,lh:1.7});gap(12);rule();
     Q.forEach(q=>{const s=qs(q.id),head=`問${q.n}`;
       need(200);vpara(`${head}　${q.t}`,{fs:28,font:`800 28px ${FM}`,lh:1.7,colorAt:i=>i<head.length?C.shu:C.ink});
@@ -516,10 +523,10 @@ async function makePDF(){
     PARAS.forEach((pp,pi)=>{if(SECSTART.includes(pi)){gap(10);vpara(SECN[pp[0]],{fs:20,font:`700 20px ${FG}`,color:C.shu,lh:1.8});}
       const o=PSTART[pi],fwT=fw(pp[1]);
       vpara('　'+pp[1],{fs:20,font:`500 20px ${FM}`,color:C.ink,lh:2.05,bgAt:i=>i>0&&mark.has(o+i-1),tagAt:i=>i>0?tag.get(o+i-1):null})});
-    pages.forEach((c,k)=>{const g=c.getContext('2d');g.textAlign='center';g.textBaseline='middle';g.font=`500 15px ${FG}`;g.fillStyle=C.mute;g.fillText(`${ME.cls}組 ペア${ME.no}　${ME.names.join('・')}　${k+1} / ${pages.length}`,PW/2,PH-50)});
+    pages.forEach((c,k)=>{const g=c.getContext('2d');g.textAlign='center';g.textBaseline='middle';g.font=`500 15px ${FG}`;g.fillStyle=C.mute;g.fillText(`${ME.cls}組　${who('・')}　${k+1} / ${pages.length}`,PW/2,PH-50)});
     const doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape',compress:true});
     pages.forEach((c,k)=>{if(k)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,297,210)});
-    const blob=doc.output('blob'),fname=`貧困は自己責任なのか_${ME.cls}組ペア${ME.no}_${ME.names.join('_')}.pdf`.replace(/[\\/:*?"<>|\s]+/g,'_');
+    const blob=doc.output('blob'),fname=`貧困は自己責任なのか_${ME.cls}組_${ME.names.map((n,i)=>String(ME.nums[i]).padStart(2,'0')+n).join('_')}.pdf`.replace(/[\\/:*?"<>|\s]+/g,'_');
     if(!dl){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
       say(`「${fname}」をダウンロードしました。`,'ok');return}
     try{await dl.save({filename:fname,data:blob});say(`「${fname}」を保存しました。`,'ok')}
@@ -529,7 +536,7 @@ async function makePDF(){
 }
 
 /* ---------- 起動 ---------- */
-if(ME.cls&&ME.no&&ME.names[0]&&ME.names[1]){load();renderWork()}else renderSetup();
+if(ME.cls&&ME.nums[0]&&ME.nums[1]&&ME.names[0]&&ME.names[1]){load();renderWork()}else renderSetup();
 }
 </script>
 
